@@ -59,7 +59,8 @@ bootBuildImage {
 	imageName = "${project.name}"
 
 	environment = [
-			"BP_JVM_VERSION": "17"
+			"BP_JVM_VERSION": "17",
+			"BP_OCI_SOURCE": "https://github.com/gauravkamb26/catalog-service"
 	]
 
 	docker {
