@@ -24,9 +24,9 @@ spring:
         max-interval: 2000 # 2s
         multiplier: 1.1
   datasource:
-    username: user
-    password: password
-    url: jdbc:postgresql://localhost:5432/polardb_catalog
+    username: postgres
+    password: postgres
+    url: jdbc:postgresql://localhost:5432/catalog_pdb
     hikari:
       connection-timeout: 2000 #ms
       maximum-pool-size: 5
