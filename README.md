@@ -33,3 +33,42 @@ After building the application, you can also run it from the Java CLI:
 ```bash
 java -jar build/libs/catalog-service-0.0.1-SNAPSHOT.jar
 ```
+
+### Container Commands
+
+| Docker Command	              | Description       |
+|:-------------------------------:|:-----------------:|
+| `docker stop catalog-service`   | Stop container.   |
+| `docker start catalog-service`  | Start container.  |
+| `docker remove catalog-service` | Remove container. |
+
+## Kubernetes tasks
+
+### Create Deployment for application container
+
+```bash
+kubectl create deployment catalog-service --image=catalog-service:0.0.1-SNAPSHOT
+```
+
+### Create Service for application Deployment
+
+```bash
+kubectl expose deployment catalog-service --name=catalog-service --port=8080
+```
+
+### Port forwarding from localhost to Kubernetes cluster
+
+```bash
+kubectl port-forward service/catalog-service 8000:8080
+```
+
+### Delete Deployment for application container
+
+```bash
+kubectl delete deployment catalog-service
+```
+
+### Delete Service for application container
+
+```bash
+kubectl delete service catalog-service
